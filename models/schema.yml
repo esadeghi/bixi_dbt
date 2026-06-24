@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: fct_trips
+    columns:
+      - name: TRIP_ID
+        data_tests:
+          - unique
+          - not_null  
+      - name: START_STATION_NAME
+        data_tests:
+          - not_null  
+      - name: END_STATION_NAME
+        data_tests:
+          - not_null
+      - name: START_TIME
+        data_tests:
+          - not_null
+      - name: END_TIME
+        data_tests:
+          - not_null
+      - name: TRIP_DURATION_MIN
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+                max_value: 1440
+          - not_null
+
